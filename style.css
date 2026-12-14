@@ -1,0 +1,372 @@
+/* ==========================================================================
+   DESIGN SYSTEM / UI KIT - SISTEMA DE CONTROL DE RESCATES Y ADOPCIONES
+   Asignatura: Desarrollo de Sistemas Informáticos (Unidad 3 - Actividad #5)
+   Autora: Evelyn Elizabeth Monzón Castro
+   ========================================================================== */
+
+/* 1. CONFIGURACIÓN BASE Y VARIABLES CORPORATIVAS (:root) */
+:root {
+  /* Paleta de colores corporativa */
+  --color-primary: #1d4ed8;
+  --color-primary-hover: #1e40af;
+  --color-primary-light: #dbeafe;
+
+  --color-secondary: #475569;
+  --color-secondary-hover: #334155;
+  --color-secondary-light: #f1f5f9;
+
+  /* Estados semánticos */
+  --color-success: #15803d;
+  --color-success-bg: #dcfce7;
+
+  --color-warning: #b45309;
+  --color-warning-bg: #fef3c7;
+
+  --color-danger: #b91c1c;
+  --color-danger-hover: #991b1b;
+  --color-danger-bg: #fee2e2;
+
+  /* Superficies y tipografía */
+  --color-bg: #f8fafc;
+  --color-surface: #ffffff;
+  --color-text: #0f172a;
+  --color-text-muted: #64748b;
+  --color-border: #cbd5e1;
+
+  /* Tipografía y espaciado */
+  --font-family-base: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-pill: 9999px;
+  --shadow-card: 0 4px 12px rgba(15, 23, 42, 0.08);
+  --shadow-card-hover: 0 10px 20px rgba(15, 23, 42, 0.14);
+  --transition-base: all 0.2s ease-in-out;
+}
+
+/* Regla general del modelo de cajas */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-family-base);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.5;
+  padding: 2rem 1rem;
+}
+
+/* Contenedor principal de demostración */
+.ui-container {
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+.ui-header {
+  background-color: var(--color-surface);
+  padding: 1.75rem;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  border-left: 6px solid var(--color-primary);
+  margin-bottom: 2rem;
+}
+
+.ui-header h1 {
+  font-size: 1.65rem;
+  color: var(--color-text);
+  margin-bottom: 0.35rem;
+}
+
+.ui-header p {
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+}
+
+.ui-section {
+  background-color: var(--color-surface);
+  padding: 1.75rem;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  margin-bottom: 1.75rem;
+}
+
+.ui-section-title {
+  font-size: 1.2rem;
+  color: var(--color-primary);
+  border-bottom: 2px solid var(--color-secondary-light);
+  padding-bottom: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+/* Paleta visual de muestras */
+.swatch-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+  gap: 1rem;
+}
+
+.swatch {
+  border-radius: var(--radius-sm);
+  padding: 1rem;
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.88rem;
+}
+
+.swatch span {
+  display: block;
+  font-weight: 400;
+  font-size: 0.78rem;
+  opacity: 0.9;
+  margin-top: 0.25rem;
+}
+
+.swatch--primary { background-color: var(--color-primary); }
+.swatch--secondary { background-color: var(--color-secondary); }
+.swatch--success { background-color: var(--color-success); }
+.swatch--warning { background-color: var(--color-warning); }
+.swatch--danger { background-color: var(--color-danger); }
+
+/* ==========================================================================
+   2. COMPONENTE: BOTONES (.btn)
+   ========================================================================== */
+.btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.65rem 1.25rem;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border: 2px solid transparent;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  text-decoration: none;
+  transition: var(--transition-base);
+}
+
+.btn:focus-visible {
+  outline: 3px solid var(--color-primary-light);
+  outline-offset: 2px;
+}
+
+/* Variantes de botón */
+.btn-primary {
+  background-color: var(--color-primary);
+  color: #ffffff;
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+  background-color: var(--color-primary-hover);
+  box-shadow: 0 0 0 4px var(--color-primary-light);
+}
+
+.btn-secondary {
+  background-color: var(--color-secondary-light);
+  color: var(--color-text);
+  border-color: var(--color-border);
+}
+
+.btn-secondary:hover,
+.btn-secondary:focus {
+  background-color: var(--color-secondary);
+  color: #ffffff;
+  border-color: var(--color-secondary);
+  box-shadow: 0 0 0 4px #e2e8f0;
+}
+
+.btn-danger {
+  background-color: var(--color-danger);
+  color: #ffffff;
+}
+
+.btn-danger:hover,
+.btn-danger:focus {
+  background-color: var(--color-danger-hover);
+  box-shadow: 0 0 0 4px var(--color-danger-bg);
+}
+
+/* ==========================================================================
+   3. COMPONENTE: FORMULARIOS (.form-group, .form-control)
+   ========================================================================== */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.25rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.form-label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.form-control {
+  width: 100%;
+  padding: 0.65rem 0.85rem;
+  font-family: inherit;
+  font-size: 0.95rem;
+  color: var(--color-text);
+  background-color: var(--color-surface);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  transition: var(--transition-base);
+}
+
+.form-control::placeholder {
+  color: var(--color-text-muted);
+}
+
+.form-control:hover {
+  border-color: var(--color-secondary);
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 4px var(--color-primary-light);
+}
+
+/* ==========================================================================
+   4. COMPONENTE: ALERTAS / BADGES (.badge)
+   ========================================================================== */
+.badge-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3rem 0.8rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  border-radius: var(--radius-pill);
+  text-transform: uppercase;
+}
+
+.badge-high {
+  background-color: var(--color-danger-bg);
+  color: var(--color-danger);
+  border: 1px solid #fca5a5;
+}
+
+.badge-medium {
+  background-color: var(--color-warning-bg);
+  color: var(--color-warning);
+  border: 1px solid #fcd34d;
+}
+
+.badge-low {
+  background-color: var(--color-success-bg);
+  color: var(--color-success);
+  border: 1px solid #86efac;
+}
+
+/* ==========================================================================
+   5. COMPONENTE: TARJETAS DE ANIMALES (.card)
+   ========================================================================== */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.card {
+  background-color: var(--color-surface);
+  border: 1px solid #e2e8f0;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: var(--transition-base);
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.card-header {
+  padding: 1.1rem 1.25rem 0.75rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--color-secondary-light);
+}
+
+.card-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.card-body {
+  padding: 1rem 1.25rem;
+  flex-grow: 1;
+}
+
+.card-meta {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  margin-bottom: 0.6rem;
+}
+
+.card-text {
+  font-size: 0.92rem;
+  color: var(--color-text);
+}
+
+.card-footer {
+  padding: 0.9rem 1.25rem;
+  background-color: var(--color-bg);
+  border-top: 1px solid var(--color-secondary-light);
+  display: flex;
+  gap: 0.6rem;
+  justify-content: flex-end;
+}
+
+/* ==========================================================================
+   6. ADAPTABILIDAD RESPONSIVA (MEDIA QUERIES)
+   ========================================================================== */
+@media (max-width: 600px) {
+  body {
+    padding: 1rem 0.65rem;
+  }
+
+  .ui-header,
+  .ui-section {
+    padding: 1.25rem;
+  }
+
+  .btn-group .btn,
+  .card-footer .btn {
+    width: 100%;
+  }
+
+  .card-footer {
+    flex-direction: column;
+  }
+}

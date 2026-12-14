@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UI Kit - Sistema de Control de Rescates y Adopciones</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="ui-container">
+    <!-- Encabezado del Design System -->
+    <header class="ui-header">
+      <h1>Design System &amp; UI Kit — Control de Rescates Animales</h1>
+      <p>Biblioteca de componentes visuales reutilizables desarrollados en CSS3 puro (Variables, Box Model, Pseudoclases y Diseño Adaptable).</p>
+    </header>
+
+    <!-- Sección 1: Paleta de Colores -->
+    <section class="ui-section" aria-labelledby="sec-colors">
+      <h2 id="sec-colors" class="ui-section-title">1. Paleta de Colores Corporativa (:root)</h2>
+      <div class="swatch-grid">
+        <div class="swatch swatch--primary">Primario<span>--color-primary (#1D4ED8)</span></div>
+        <div class="swatch swatch--secondary">Secundario<span>--color-secondary (#475569)</span></div>
+        <div class="swatch swatch--success">Éxito / Baja<span>--color-success (#15803D)</span></div>
+        <div class="swatch swatch--warning">Advertencia / Media<span>--color-warning (#B45309)</span></div>
+        <div class="swatch swatch--danger">Peligro / Alta<span>--color-danger (#B91C1C)</span></div>
+      </div>
+    </section>
+
+    <!-- Sección 2: Botones -->
+    <section class="ui-section" aria-labelledby="sec-buttons">
+      <h2 id="sec-buttons" class="ui-section-title">2. Botones e Interacción (:hover y :focus)</h2>
+      <div class="btn-group">
+        <button type="button" class="btn btn-primary">Registrar Rescate</button>
+        <button type="button" class="btn btn-secondary">Ver Detalles</button>
+        <button type="button" class="btn btn-danger">Eliminar Reporte</button>
+      </div>
+    </section>
+
+    <!-- Sección 3: Formularios -->
+    <section class="ui-section" aria-labelledby="sec-forms">
+      <h2 id="sec-forms" class="ui-section-title">3. Controles de Formulario (Input y Select)</h2>
+      <form class="form-grid" action="#" method="get">
+        <div class="form-group">
+          <label for="animal-name" class="form-label">Nombre o Código del Animal</label>
+          <input type="text" id="animal-name" class="form-control" placeholder="Ej. Luna - Caso #104">
+        </div>
+        <div class="form-group">
+          <label for="animal-species" class="form-label">Especie</label>
+          <select id="animal-species" class="form-control">
+            <option value="">Seleccione una especie...</option>
+            <option value="canino">Canino (Perro)</option>
+            <option value="felino">Felino (Gato)</option>
+            <option value="otro">Otra especie doméstica</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="rescue-zone" class="form-label">Ubicación del Avistamiento</label>
+          <input type="text" id="rescue-zone" class="form-control" placeholder="Ej. Av. Alejandro Labaka, El Coca">
+        </div>
+      </form>
+    </section>
+
+    <!-- Sección 4: Alertas / Badges -->
+    <section class="ui-section" aria-labelledby="sec-badges">
+      <h2 id="sec-badges" class="ui-section-title">4. Alertas y Etiquetas de Urgencia (Badges)</h2>
+      <div class="badge-group">
+        <span class="badge badge-high">Urgencia Alta — Atención Inmediata</span>
+        <span class="badge badge-medium">Urgencia Media — En Seguimiento</span>
+        <span class="badge badge-low">Urgencia Baja — Listo para Adopción</span>
+      </div>
+    </section>
+
+    <!-- Sección 5: Tarjetas de Animales -->
+    <section class="ui-section" aria-labelledby="sec-cards">
+      <h2 id="sec-cards" class="ui-section-title">5. Tarjetas de Control de Rescates (Cards)</h2>
+      <div class="card-grid">
+        <article class="card">
+          <div class="card-header">
+            <h3 class="card-title">Canela (Canino)</h3>
+            <span class="badge badge-high">Urgencia Alta</span>
+          </div>
+          <div class="card-body">
+            <p class="card-meta">Zona: Barrio Central • Edad est.: 2 años</p>
+            <p class="card-text">Rescatada con lesión leve en extremidad anterior derecha. Requiere valoración veterinaria prioritaria y hogar temporal.</p>
+          </div>
+          <div class="card-footer">
+            <button type="button" class="btn btn-secondary">Ficha Clínica</button>
+            <button type="button" class="btn btn-primary">Asignar Rescatista</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <h3 class="card-title">Michi (Felino)</h3>
+            <span class="badge badge-medium">Urgencia Media</span>
+          </div>
+          <div class="card-body">
+            <p class="card-meta">Zona: Parque Lineal • Edad est.: 8 meses</p>
+            <p class="card-text">Encontrado deshidratado y sin collar identificativo. Actualmente estabilizado y en proceso de desparasitación.</p>
+          </div>
+          <div class="card-footer">
+            <button type="button" class="btn btn-secondary">Ficha Clínica</button>
+            <button type="button" class="btn btn-primary">Actualizar Estado</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <h3 class="card-title">Rocky (Canino)</h3>
+            <span class="badge badge-low">Urgencia Baja</span>
+          </div>
+          <div class="card-body">
+            <p class="card-meta">Zona: Refugio Norte • Edad est.: 1 año</p>
+            <p class="card-text">Vacunado, esterilizado y con esquema completo al día. Sociable y apto para proceso de adopción responsable.</p>
+          </div>
+          <div class="card-footer">
+            <button type="button" class="btn btn-danger">Archivar</button>
+            <button type="button" class="btn btn-primary">Iniciar Adopción</button>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
